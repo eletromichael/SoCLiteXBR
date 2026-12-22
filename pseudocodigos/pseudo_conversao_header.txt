@@ -1,4 +1,3 @@
-
 Algoritmo "Conversao_Imagem_Para_C_Header"
 
 Var
