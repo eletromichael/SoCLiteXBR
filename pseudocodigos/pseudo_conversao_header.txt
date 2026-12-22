@@ -1,4 +1,4 @@
-Algoritmo "Conversao_Imagem_Para_C_Header"
+Algoritmo "conversao_header"
 
 Var
    largura, altura : inteiro
