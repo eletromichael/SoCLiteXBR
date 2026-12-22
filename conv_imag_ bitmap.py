@@ -138,5 +138,5 @@ pixels = [int(x, 16) for x in matriz_hex.split()]
 img = Image.new('L', (64, 64))
 img.putdata(pixels)
 
-img.save("resultado_sobel.bmp")
+img.save("resultado_do_filtro.bmp")
 print("Imagem salva!")
