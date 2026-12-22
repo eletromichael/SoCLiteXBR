@@ -24,7 +24,7 @@ Inicio
    escreval("Configurando sistema SoC para simulação")
 
    frequencia_clock <- 1000000
-   largura_imagem <- 512
+   largura_imagem <- 64
 
    tamanho_rom <- 32768
    tamanho_ram <- 1048576
