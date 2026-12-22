@@ -1,4 +1,4 @@
-Algoritmo "Simulacao_SoC_LiteX"
+Algoritmo "simulacao_soc_litex"
 
 Var
 
