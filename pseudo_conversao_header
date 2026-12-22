@@ -1,0 +1,54 @@
+Algoritmo "Conversao_Imagem_Para_C_Header"
+
+Var
+   largura, altura : inteiro
+   i, pixel : inteiro
+   pixels : vetor[1..256] de inteiro
+
+Inicio
+
+   largura <- 16
+   altura <- 16
+
+   Escreva("Abrindo imagem: entrada.png")
+   Escreval
+
+   Escreva("Convertendo imagem para escala de cinza...")
+   Escreval
+
+   Escreva("Redimensionando imagem para 16x16 pixels...")
+   Escreval
+
+   Para i de 1 ate 256 faca
+
+      pixels[i] <- 0
+
+   FimPara
+
+   Escreval("Gerando arquivo image_data.h...")
+   Escreval
+
+   Escreval("Arquivo gerado automaticamente")
+   Escreval("#define IMG_WIDTH 16")
+   Escreval("#define IMG_HEIGHT 16")
+   Escreval("const unsigned char input_image[] = {")
+
+   Para i de 1 ate 256 faca
+
+      Escreva(pixels[i], ", ")
+
+      Se i MOD 16 = 0 entao
+         Escreval
+      FimSe
+
+   FimPara
+
+   Escreval
+   Escreval("};")
+
+   Escreval
+   Escreval("Header image_data.h gerado com sucesso!")
+   Escreval("Dimensoes: ", largura, " x ", altura)
+   Escreval("Total de pixels: ", largura * altura)
+
+Fimalgoritmo
