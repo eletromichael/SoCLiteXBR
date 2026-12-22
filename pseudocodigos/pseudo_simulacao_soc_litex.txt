@@ -160,4 +160,3 @@ Inicio
    escreval("Processo concluído")
 
 Fimalgoritmo
-```
