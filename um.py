@@ -1,4 +1,4 @@
-#Conversão da imagem de entrada.png (512x512) para uma imagem .h para uma imagem de 64x64 pixels
+#Conversão da imagem de entrada.png (512x512 pixels) para uma imagem .h para uma imagem de 64x64 pixels
 
 from PIL import Image
 
