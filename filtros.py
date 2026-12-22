@@ -4,10 +4,10 @@ from litex.soc.interconnect.csr     import *
 class FiltroSuavCompleto(Module):
     def __init__(self, width=512):
         
-        self.sink_data = Signal(8)    # Entrada de pixels (0-255)
-        self.sink_valid = Signal()    # Entrada válida
-        self.pixel_out = Signal(8)    # Saída
-        self.pixel_valid = Signal()   # Saída válida
+        self.sink_data = Signal(8)    
+        self.sink_valid = Signal()    
+        self.pixel_out = Signal(8)    
+        self.pixel_valid = Signal()   
         self.gb_k = [[Signal((8, True)) for a in range(3)] for b in range(3)]
 
         line_mem1 = Memory(8, width)
