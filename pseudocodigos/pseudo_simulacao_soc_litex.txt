@@ -1,0 +1,163 @@
+Algoritmo "Simulacao_SoC_LiteX"
+
+Var
+
+   frequencia_clock: inteiro
+   largura_imagem: inteiro
+   tamanho_rom: inteiro
+   tamanho_ram: inteiro
+
+   sdram, ethernet: logico
+   etherbone, gpio: logico
+   i2c, spi_flash, jtag: logico
+   video, analyzer: logico
+
+   simulacao_ativa: logico
+   trace_ativo: logico
+   qemu_ativo: logico
+   inicializacao_rom: caractere
+
+Inicio
+
+
+   escreval("Inicializando ambiente LiteX...")
+   escreval("Configurando sistema SoC para simulação")
+
+   frequencia_clock <- 1000000
+   largura_imagem <- 512
+
+   tamanho_rom <- 32768
+   tamanho_ram <- 1048576
+
+   inicializacao_rom <- "firmware.bin"
+
+
+   sdram <- falso
+   ethernet <- falso
+   etherbone <- falso
+
+   gpio <- verdadeiro
+
+   i2c <- falso
+   spi_flash <- falso
+   jtag <- falso
+   video <- falso
+   analyzer <- falso
+
+   escreval("Configurando periféricos...")
+   escreval("GPIO habilitado")
+   escreval("SDRAM desabilitada")
+   escreval("Ethernet desabilitada")
+   escreval("Video desabilitado")
+
+   escreval("Configurando clock do sistema")
+   escreval("Frequência: ", frequencia_clock, " Hz")
+
+   escreval("Inicializando circuito de reset")
+
+
+   escreval("Inicializando SoCCore...")
+   escreval("Configurando CPU RISC-V VexRiscv")
+
+   escreval("Configurando ROM")
+   escreval("Arquivo: ", inicializacao_rom)
+   escreval("Tamanho: ", tamanho_rom, " bytes")
+
+   escreval("Configurando memória RAM")
+   escreval("Tamanho: ", tamanho_ram, " bytes")
+
+
+   escreval("Inicializando acelerador de filtros")
+   escreval("Filtro de suavização Blur")
+   escreval("Filtro de detecção de bordas Sobel")
+
+   escreval("Configurando interface CSR")
+   escreval("Integrando acelerador ao barramento do SoC")
+
+   escreval("Configurando ambiente de simulação")
+   escreval("Plataforma: SimPlatform")
+   escreval("Clock: sys_clk")
+
+   trace_ativo <- verdadeiro
+   qemu_ativo <- falso
+
+   se tamanho_ram > 0 entao
+      escreval("Memória RAM integrada habilitada")
+   senao
+      escreval("Memória RAM integrada desabilitada")
+   fimse
+
+   se sdram = verdadeiro entao
+      escreval("Configurando controlador SDRAM")
+   fimse
+
+   escreval("Configurando interface UART")
+   escreval("Selecionando comunicação serial")
+   escreval("Configurando ponte serial para console")
+
+   se ethernet = verdadeiro entao
+      escreval("Habilitando Ethernet")
+   fimse
+
+   se etherbone = verdadeiro entao
+      escreval("Habilitando Etherbone")
+   fimse
+
+   se gpio = verdadeiro entao
+      escreval("Habilitando GPIO de 32 bits")
+   fimse
+
+   se i2c = verdadeiro entao
+      escreval("Habilitando interface I2C")
+   fimse
+
+   se spi_flash = verdadeiro entao
+      escreval("Habilitando SPI Flash")
+   fimse
+
+   se jtag = verdadeiro entao
+      escreval("Habilitando interface JTAG")
+   fimse
+
+   se video = verdadeiro entao
+      escreval("Habilitando interface de vídeo")
+   fimse
+
+   se analyzer = verdadeiro entao
+      escreval("Habilitando analisador lógico")
+   fimse
+
+   escreval("Construindo sistema SoC...")
+   escreval("Integrando CPU, memórias e periféricos")
+   escreval("Integrando acelerador Blur e Sobel")
+
+   escreval("Gerando descrição do hardware")
+
+   escreval("Iniciando processo de simulação")
+
+   simulacao_ativa <- verdadeiro
+
+   enquanto simulacao_ativa faca
+
+      escreval("SoC LiteX em execução")
+      escreval("CPU VexRiscv operacional")
+      escreval("Aguardando processamento dos filtros")
+
+      simulacao_ativa <- falso
+
+   fimenquanto
+
+   se trace_ativo = verdadeiro entao
+
+      escreval("Habilitando registro de sinais")
+      escreval("Gerando arquivo de trace")
+      escreval("Preparando visualização no GTKWave")
+
+   fimse
+
+   escreval("Finalizando simulação")
+   escreval("Sistema SoC LiteX configurado")
+   escreval("Processo concluído")
+
+Fimalgoritmo
+```
