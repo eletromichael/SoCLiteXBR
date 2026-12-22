@@ -1,0 +1,43 @@
+Algoritmo "inicializacao_start"
+
+Var
+
+   stack_top: inteiro
+
+   sp: inteiro
+
+   programa_ativo: logico
+
+Inicio
+
+   escreval("Iniciando firmware RISC-V")
+   escreval("Ponto de entrada: _start")
+
+   stack_top <- 268443648
+
+   sp <- stack_top
+
+   escreval("Pilha inicializada")
+   escreval("Endereco SP: ", sp)
+
+   escreval("Chamando funcao principal: main")
+
+   programa_ativo <- verdadeiro
+
+   enquanto programa_ativo faca
+
+      escreval("Executando funcao principal")
+
+      programa_ativo <- falso
+
+   fimenquanto
+
+   escreval("Funcao main finalizada")
+   escreval("Entrando em estado de espera")
+
+   enquanto verdadeiro faca
+
+   fimenquanto
+
+Fimalgoritmo
+```
