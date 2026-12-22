@@ -1,0 +1,64 @@
+Algoritmo "configuracao_linkerscript"
+
+Var
+
+   origem_rom, tamanho_rom: inteiro
+   origem_sram, tamanho_sram: inteiro
+   origem_csr: caractere
+   tamanho_csr: inteiro
+
+   endereco_texto: inteiro
+   endereco_data: inteiro
+   endereco_bss: inteiro
+
+   stack_top: inteiro
+
+   formato: caractere
+   ponto_entrada: caractere
+
+Inicio
+
+   formato <- "elf32-littleriscv"
+   ponto_entrada <- "_start"
+
+   escreval("Configurando executavel RISC-V")
+
+   origem_rom <- 0
+   tamanho_rom <- 524288
+
+   origem_sram <- 268435456
+   tamanho_sram <- 524288
+
+   origem_csr <- "0xF0000000"
+   tamanho_csr <- 65536
+
+   escreval("Regioes de memoria configuradas")
+   escreval("ROM: ", origem_rom)
+   escreval("SRAM: ", origem_sram)
+   escreval("CSR: ", origem_csr)
+
+   endereco_texto <- origem_rom
+
+   escreval("Alocando codigo e constantes na ROM")
+   escreval("Incluindo codigo de inicializacao")
+   escreval("Incluindo instrucoes do firmware")
+   escreval("Incluindo constantes somente leitura")
+
+   endereco_data <- origem_sram
+
+   escreval("Alocando variaveis inicializadas na SRAM")
+   escreval("Definindo ROM como origem dos dados iniciais")
+
+   endereco_bss <- origem_sram
+
+   escreval("Alocando variaveis nao inicializadas na SRAM")
+   escreval("Incluindo variaveis comuns")
+
+   stack_top <- origem_sram + tamanho_sram
+
+   escreval("Definindo endereco do topo da pilha")
+   escreval("Endereco final da SRAM: ", stack_top)
+
+   escreval("Configuracao do linker concluida")
+
+Fimalgoritmo
