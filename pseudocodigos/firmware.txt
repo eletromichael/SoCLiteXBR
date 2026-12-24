@@ -1,0 +1,152 @@
+algoritmo "firmware"
+
+var
+   IMG_WIDTH, IMG_HEIGHT, total_pixels  : inteiro
+   i, csr_write_data, csr_read_data     : inteiro
+   flag_ready, csr_data_out_reg         : inteiro
+   contador_espera, limite_espera       : inteiro
+   byte_pixel, byte_val, hi, lo         : inteiro
+   addr_in, addr_out, addr_tx, addr_full: inteiro
+   uart_tx_full, start_flag_ativa       : logico
+
+   input_image      : vetor[1..1024] de inteiro
+   imagem_resultado : vetor[1..1024] de inteiro
+   hex_chars        : vetor[1..16] de caractere
+
+   funcao csr_read(addr : inteiro) : inteiro
+   inicio
+      se addr = addr_full entao
+         se uart_tx_full = verdadeiro entao
+            retorne 1
+         senao
+            retorne 0
+         fimse
+      senao
+         se addr = addr_out entao
+            retorne csr_data_out_reg
+         senao
+            retorne 0
+         fimse
+      fimse
+   fimfuncao
+
+   procedimento csr_write(addr : inteiro; val : inteiro)
+   inicio
+      se addr = addr_in entao
+         se start_flag_ativa = verdadeiro entao
+            byte_pixel <- val mod 256
+            csr_data_out_reg <- byte_pixel
+            flag_ready <- 1
+         senao
+            flag_ready <- 0
+         fimse
+      senao
+         se addr = addr_tx entao
+            escreva(carac(val))
+         fimse
+      fimse
+   fimprocedimento
+
+   procedimento uart_write(c : caractere)
+   inicio
+      enquanto csr_read(addr_full) <> 0 faca
+         uart_tx_full <- falso
+      fimenquanto
+      csr_write(addr_tx, asc(c))
+   fimprocedimento
+
+   procedimento print_hex(value : inteiro)
+   inicio
+      byte_val <- value mod 256
+      hi <- (byte_val \ 16) mod 16
+      lo <- byte_val mod 16
+      uart_write(hex_chars[hi + 1])
+      uart_write(hex_chars[lo + 1])
+   fimprocedimento
+
+inicio
+   IMG_WIDTH    <- 32
+   IMG_HEIGHT   <- 32
+   total_pixels <- IMG_WIDTH * IMG_HEIGHT
+   limite_espera <- 1000
+
+   addr_in   <- 1
+   addr_out  <- 2
+   addr_tx   <- 3
+   addr_full <- 4
+
+   hex_chars[1]  <- "0"
+   hex_chars[2]  <- "1"
+   hex_chars[3]  <- "2"
+   hex_chars[4]  <- "3"
+   hex_chars[5]  <- "4"
+   hex_chars[6]  <- "5"
+   hex_chars[7]  <- "6"
+   hex_chars[8]  <- "7"
+   hex_chars[9]  <- "8"
+   hex_chars[10] <- "9"
+   hex_chars[11] <- "A"
+   hex_chars[12] <- "B"
+   hex_chars[13] <- "C"
+   hex_chars[14] <- "D"
+   hex_chars[15] <- "E"
+   hex_chars[16] <- "F"
+
+   para i de 1 ate total_pixels faca
+      input_image[i] <- (i - 1) mod 256
+   fimpara
+
+   uart_tx_full     <- falso
+   csr_data_out_reg <- 0
+   flag_ready       <- 0
+   start_flag_ativa <- falso
+
+   escreval
+   escreval("=== PASSO 1: Processando Hardware 32x32 (Silencioso) ===")
+
+   start_flag_ativa <- verdadeiro
+   para i de 1 ate 5 faca
+      csr_write_data <- input_image[i] mod 256
+      csr_write(addr_in, csr_write_data)
+   fimpara
+
+   para i de 1 ate total_pixels faca
+      start_flag_ativa <- verdadeiro
+      csr_write_data <- input_image[i] mod 256
+      csr_write(addr_in, csr_write_data)
+
+      start_flag_ativa <- falso
+      csr_write(addr_in, 0)
+
+      contador_espera <- 0
+      repita
+         csr_read_data <- csr_read(addr_out)
+         contador_espera <- contador_espera + 1
+      ate (flag_ready <> 0) ou (contador_espera >= limite_espera)
+
+      se flag_ready = 0 entao
+         escreval
+         escreval("TIMEOUT aguardando flag_ready no pixel ", i)
+         imagem_resultado[i] <- 0
+      senao
+         imagem_resultado[i] <- csr_read_data mod 256
+         flag_ready <- 0
+      fimse
+   fimpara
+
+   escreval
+   escreval("=== PASSO 2: Imprimindo Matriz Filtrada 32x32 ===")
+   escreval
+
+   para i de 1 ate total_pixels faca
+      print_hex(imagem_resultado[i])
+      uart_write(" ")
+
+      se ((i - 1) mod IMG_WIDTH) = (IMG_WIDTH - 1) entao
+         escreval
+      fimse
+   fimpara
+
+   escreval
+   escreval("=== PROCESSO FINALIZADO COMPLETAMENTE ===")
+fimalgoritmo
