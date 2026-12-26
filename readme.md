@@ -9,4 +9,4 @@ Arquitetura do SoC de simulação em `soc.py` com os módulos de `filtros.py` (`
 ![Suavização por filtro gaussiano](suavizacao_gaussiano.jpeg)
 
 ### Detecção de Bordas Sobel (Pós-Blur)
-![Detecção de bordas Sobel pós-blur](deteccao_de_bordas_sobel)
+![Detecção de bordas Sobel pós-blur](deteccao_de_bordas_sobel.jpeg)
